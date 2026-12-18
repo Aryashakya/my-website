@@ -1,64 +1,52 @@
-"use client";
 import React from "react";
-import Image from "next/image";
-import { TypeAnimation } from "react-type-animation";
+
+const GUIDES = [
+  { id: "ascender", label: "Ascender 800" },
+  { id: "cap", label: "Cap height 700" },
+  { id: "x", label: "x-height 520" },
+  { id: "baseline", label: "Baseline 0" },
+  { id: "descender", label: "Descender \u2212247" },
+];
 
 const HeroSection = () => {
   return (
-    <section className="lg:py-16">
-      <div className="grid grid-cols-1 sm:grid-cols-12">
-        <div className="col-span-8 place-self-center text-center sm:text-left justify-self-start">
-          <h1 className="text-white mb-4 sm:text-5xl text-4xl lg:text-8xl lg:leading-normal font-extrabold">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
-              Hi, I&apos;m{" "}
-            </span>
-            <br></br>
-            <TypeAnimation
-              sequence={[
-                "Arya Shakya",
-                1000,
-                "Web Developer",
-                1000,
-                "Flutter Developer",
-                1000,
-              ]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-            />
-          </h1>
-          <p className="text-[#ADB7BE] text-base sm:text-lg lg:text-xl mb-6">
-            A final year student currently pursuing Computer Engineering degree
-            at Kathmandu University, Dhulikhel.
+    <section className="hero proof">
+      <div className="container hero__inner">
+        <div className="specimen">
+          <h1 className="specimen__name">Arya Shakya</h1>
+          <div className="guides" aria-hidden="true">
+            {GUIDES.map((g, i) => (
+              <span
+                key={g.id}
+                className={`guide guide--${g.id}`}
+                style={{ "--i": i }}
+              >
+                <span className="guide__label">{g.label}</span>
+              </span>
+            ))}
+          </div>
+          <p className="specimen__note" aria-hidden="true">
+            Hedvig Letters Serif, in units of 1000
           </p>
-          <div>
-            <a href="mailto:ryaashakya@gmail.com">
-              <button className="px-6 py-3 w-full sm:w-fit rounded-full mr-4 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 hover:bg-slate-200 text-white">
-                Contact Me
-              </button>
+        </div>
+        <div className="hero__foot">
+          <p className="lead hero__lead">
+            Final-year Computer Engineering student at Kathmandu University,
+            building web and Flutter apps.
+          </p>
+          <div className="hero__actions">
+            <a href="mailto:ryaashakya@gmail.com" className="btn btn--primary">
+              Contact Me
             </a>
             <a
               href="AryaShakyaResume.pdf"
               download="AryaShakyaResume.pdf"
               target="_blank"
               rel="noreferrer"
+              className="btn"
             >
-              <button className="px-6 py-3 w-full sm:w-fit rounded-full bg-transparent hover:bg-slate-800 text-white border border-white mt-3">
-                Download CV
-              </button>
+              Download CV
             </a>
-          </div>
-        </div>
-
-        <div className="col-span-4 place-self-center mt-4 lg:mt-0">
-          <div className="rounded-full bg-[#181818] w-[250px] h-[250px] lg:w-[400px] lg:h-[400px]  relative">
-            <Image
-              src="/images/heroimage.png"
-              alt="hero image"
-              className="absolute transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
-              width={280}
-              height={300}
-            />
           </div>
         </div>
       </div>
