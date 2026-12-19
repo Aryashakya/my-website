@@ -1,12 +1,5 @@
-"use client";
-import React, { useRef } from "react";
-import gsap from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { useGSAP } from "@gsap/react";
-import HeroReel from "./HeroReel";
+import React from "react";
 import HeroStream from "./HeroStream";
-
-gsap.registerPlugin(useGSAP, SplitText);
 
 // The resume on the first screen: who, now, built, research, stack, contact.
 const COLUMNS = [
@@ -29,28 +22,8 @@ const COLUMNS = [
 ];
 
 const HeroSection = () => {
-  const root = useRef(null);
-  const caption = useRef(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const split = SplitText.create(".hero__statement", { type: "lines", mask: "lines" });
-        gsap
-          .timeline({ defaults: { ease: "expo.out" } })
-          .from(".hero__col", { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.06 }, 0)
-          .from(split.lines, { yPercent: 105, duration: 1.2, stagger: 0.09 }, 0.15)
-          .from(".hero__actions > *", { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.6)
-          .from(".reel__caption", { autoAlpha: 0, duration: 0.8 }, 1.1);
-        return () => split.revert();
-      });
-    },
-    { scope: root }
-  );
-
   return (
-    <section className="hero" ref={root}>
+    <section className="hero">
       <div className="container hero__inner">
         <div className="hero__cols">
           <div className="hero__col hero__col--who">
@@ -93,17 +66,6 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="reel">
-        <div className="container reel__caption" ref={caption}>
-          <span className="reel__dot" aria-hidden="true" />
-          <span data-reel-title>Aakhah, Nepal Lipi text recognition</span>
-          <a data-reel-link hidden target="_blank" rel="noreferrer">
-            Open the demo
-          </a>
-          <span className="reel__hint">Drag to look through the work</span>
-        </div>
-        <HeroReel captionRef={caption} />
-      </div>
     </section>
   );
 };
