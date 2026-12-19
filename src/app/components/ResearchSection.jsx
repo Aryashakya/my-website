@@ -8,6 +8,8 @@ const PAPERS = [
     body: "OCR for Nepal Script on stone inscriptions and manuscripts with YOLOv8, CRNN and CTC loss, trained on 5,219 curated text lines. It generalised to wooden and copper-plate inscriptions it had not seen.",
     figure: "12.61%",
     measure: "character error rate on 41,752 augmented samples",
+    url: "https://lrec.elra.info/lrec2026-main-248",
+    where: "the LREC 2026 site",
   },
   {
     title: "Nepal Script Text Recognition using CRNN CTC Architecture",
@@ -15,6 +17,8 @@ const PAPERS = [
     body: "A first research contribution toward digitising Nepal Script: a CRNN and CTC model with a dataset of handwritten and printed samples.",
     figure: "6.65%",
     measure: "character error rate, with 13.11% word error rate",
+    url: "https://aclanthology.org/2024.sigul-1.29/",
+    where: "the ACL Anthology",
   },
 ];
 
@@ -33,6 +37,9 @@ const ResearchSection = () => {
                 <span className="paper__num">{p.figure}</span>
                 <span className="paper__measure">{p.measure}</span>
               </p>
+              <a className="paper__link" href={p.url} target="_blank" rel="noreferrer">
+                Read the paper <span className="paper__where">on {p.where}</span>
+              </a>
             </li>
           ))}
         </ul>
