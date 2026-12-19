@@ -1,4 +1,5 @@
 import "./globals.css";
+import SmoothScroll from "./components/SmoothScroll";
 
 const description =
   "Arya Shakya, software engineer at MLExperts.ai. AI systems with LLMs and agentic workflows, and research on reading Nepal Script from stone inscriptions.";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <SmoothScroll />
         {children}
         <script
           dangerouslySetInnerHTML={{
