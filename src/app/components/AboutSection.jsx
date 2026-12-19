@@ -52,7 +52,7 @@ const AboutSection = () => {
   return (
     <section className="about" id="about">
       <div className="container about__grid">
-        <figure className="portrait crop">
+        <figure className="portrait">
           <div
             className="portrait__slot"
             data-slot="portrait"

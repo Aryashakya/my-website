@@ -1,5 +1,5 @@
 /* Hallmark · shape: Index of the work, the lead project opened (swapped from the draw's Stat-Led: the page has no figures) · genre: editorial · theme: Studio (deal 1/3, seed computer-engineering-student-portfolio-a8f7·fbfca72d·2026-12-18·r0) · redesign: full
- * hero: Banner · nav: slab · footer: colophon (swapped from the draw's index columns: one page, no sitemap) · imagery: the product, 3 screenshots of the projects, and the owner's portrait · signature: the resume set out on the first screen in five columns over one statement, with a draggable three.js reel of the project screens that bends with speed and colours the frame in focus (GSAP)
+ * hero: Banner · nav: slab · footer: colophon (swapped from the draw's index columns: one page, no sitemap) · imagery: the product, 3 screenshots of the projects, and the owner's portrait · signature: the name in Nepal Script, read into English, in the nav and across the hero band
  * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · job: hire · draw: 8970e4 · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, a student portfolio argues little; the name measured like a typeface says the work is made with care, and the six projects lead the page as an index */
 /* Hallmark · dropped "Hi, I'm" and the typing loop (Arya Shakya / Web Developer / Flutter Developer) · the name is the hero's one signature; the roles are said once in the lede */
@@ -14,6 +14,9 @@
 /* Hallmark · waived 28a · the first project screenshot sits below the fold; the LCP is the name, so the image stays lazy */
 /* Hallmark · design pass with samber/frontend-design-deslop: body face Geist to IBM Plex Sans (Geist is on the reflex list), footer dot grid dropped (texture with no job), menu icon fixed (image-slot style caught the icon), Experience role sticks beside its long column, Contact shows the address, headings match the nav */
 /* Hallmark · accent orange to copper-patina green oklch(48% 0.10 165), at the owner's ask: 5.7:1 on paper, light text on it 6.0:1; the colour of the copper plates the research reads */
+/* Hallmark · simplified at the owner's ask ("looks AI generated"): dropped the 3D reel, the hero entrance animation, the label dots, the double-ruled buttons, the crop marks and the project filter; projects with screenshots first, the rest as smaller projects */
+/* Hallmark · waived 44c · the hero is now the resume columns, the band and one statement, and About starts on the first screen; a visual to fill it would bring back what the owner asked to drop */
+/* Hallmark · dropped All, Mobile, Web, onClick={() => onClick(name)}, onClick={handleTagChange} · the project filter, at the owner's ask; Web held one project of six */
 @import "./tokens.css";
 @import "./base.css";
 
@@ -23,8 +26,6 @@
 :root {
   --name-size: clamp(3rem, 14vw, 12.5rem);
   --nav-height: 64px;
-  --crop-o: 12px;
-  --crop-l: 8px;
   --icon-github: url("/github-icon.svg");
   --icon-linkedin: url("/linkedin-icon.svg");
 }
@@ -32,24 +33,6 @@
 ul { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }
 button { cursor: pointer; }
-
-/* Crop marks, eight ticks set off each corner */
-.crop { position: relative; }
-.crop::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--crop-o));
-  pointer-events: none;
-  background:
-    linear-gradient(var(--color-mark), var(--color-mark)) 0 var(--crop-o) / var(--crop-l) 1px no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) var(--crop-o) 0 / 1px var(--crop-l) no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) 100% var(--crop-o) / var(--crop-l) 1px no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--crop-o)) 0 / 1px var(--crop-l) no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) 0 calc(100% - var(--crop-o)) / var(--crop-l) 1px no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) var(--crop-o) 100% / 1px var(--crop-l) no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) 100% calc(100% - var(--crop-o)) / var(--crop-l) 1px no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--crop-o)) 100% / 1px var(--crop-l) no-repeat;
-}
 
 /* Controls */
 .btn {
@@ -68,20 +51,11 @@ button { cursor: pointer; }
   text-decoration: none;
   transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
-.btn::after {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border: var(--rule-hair) solid var(--color-mark);
-  border-radius: 1px;
-  pointer-events: none;
-}
 .btn:hover { background: var(--color-paper-2); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
-.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
-.btn--primary::after { border-color: color-mix(in oklab, var(--color-accent-ink) 55%, transparent); }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 .btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
 .btn--wide { width: 100%; }
 
@@ -105,20 +79,18 @@ button { cursor: pointer; }
   display: inline-flex;
   align-items: flex-start;
   gap: 0.55em;
-  padding-block: 2px;
+  padding-block: var(--space-3xs);
   text-decoration: none;
   color: var(--color-paper);
   white-space: nowrap;
   overflow: hidden;
 }
 /* The name in Nepal Script, with its English reading set small underneath */
-.mark__word { display: flex; flex-direction: column; gap: 3px; }
+.mark__word { display: flex; flex-direction: column; gap: var(--space-2xs); }
 .mark__newa { font-family: "Noto Sans Newa", var(--font-display); font-size: 1.375rem; line-height: 1.1; }
 .mark__latin {
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   line-height: 1;
   color: color-mix(in oklab, var(--color-paper) 72%, transparent);
   animation: mark-read 1.4s var(--ease-out) both;
@@ -168,12 +140,9 @@ button { cursor: pointer; }
 .overlay-menu { display: flex; flex-direction: column; gap: var(--space-xs); padding-block: var(--space-md) var(--space-lg); }
 .overlay-menu .navlink { font-size: var(--text-lg); padding-block: var(--space-sm); }
 
-/* Hero: the resume on the first screen in five columns, one statement, and a reel of the real work (three.js, GSAP) */
+/* Hero: the resume on the first screen in five columns, the Nepal Script band, and one statement */
 .hero {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  min-height: calc(100svh - var(--nav-height));
-  padding-top: var(--space-xl);
+  padding-block: var(--space-xl) 0;
   background: var(--color-paper);
   overflow: hidden;
 }
@@ -203,7 +172,6 @@ button { cursor: pointer; }
   display: flex; align-items: center; gap: var(--space-xs);
   font-size: var(--text-sm); font-weight: 500; color: var(--color-muted);
 }
-.hero__head::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
 .hero__lines { display: grid; gap: var(--space-3xs); font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink); }
 .hero__middle {
   display: grid;
@@ -223,26 +191,6 @@ button { cursor: pointer; }
 }
 .hero__actions { grid-column: 9 / span 4; display: flex; gap: var(--space-sm); justify-content: flex-end; flex-wrap: wrap; }
 
-.reel { position: relative; display: grid; grid-template-rows: auto minmax(240px, 1fr); margin-top: var(--space-lg); }
-.reel__caption {
-  display: flex; align-items: baseline; gap: var(--space-md); flex-wrap: wrap;
-  padding-block: var(--space-sm);
-  font-size: var(--text-sm);
-}
-.reel__caption [data-reel-title] { font-weight: 500; color: var(--color-ink); }
-.reel__caption [data-reel-link] { color: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-rule); }
-.reel__caption [data-reel-link]:hover { text-decoration-color: var(--color-accent); }
-.reel__caption [data-reel-link]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.reel__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); align-self: center; }
-.reel__hint { margin-left: auto; color: var(--color-muted); font-size: var(--text-xs); }
-.reel__stage { position: relative; min-height: 220px; cursor: grab; touch-action: pan-y; }
-.reel__stage:active { cursor: grabbing; }
-.reel__fallback { display: flex; gap: var(--space-md); height: 100%; padding-inline: var(--gutter, 24px); overflow: hidden; }
-.reel__fallback img { height: 100%; max-height: 260px; width: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--radius-card); }
-.reel__stage[data-ready] .reel__fallback { display: none; }
-.reel:not(:has(.reel__stage[data-ready])) .reel__hint { display: none; }
-@media (prefers-reduced-motion: reduce) { .reel__hint { display: none; } }
-.reel__stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
 /* About: the portrait beside the text, a switcher under it */
 .about { padding-block: var(--section-gap) var(--section-gap-s); }
@@ -318,31 +266,8 @@ button { cursor: pointer; }
 
 /* Work: the index of projects */
 .work { padding-block: var(--section-gap-s) var(--section-gap); }
-.work__head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
-  margin-bottom: var(--space-2xl);
-}
-.filters { display: flex; gap: var(--space-xs); }
-.filter {
-  min-height: 44px;
-  padding: 0 var(--space-md);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--color-ink-2);
-  font-weight: 500;
-  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
-}
-.filter:hover { border-color: var(--color-ink); color: var(--color-ink); }
-.filter:active { transform: translateY(1px); }
-.filter:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.filter--active { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
-.filter--active:hover { background: var(--color-ink-2); color: var(--color-paper); }
-
+.work__title { margin-bottom: var(--space-2xl); }
+.work__sub { margin: var(--section-gap-s) 0 var(--space-lg); font-size: var(--text-title); }
 .index { border-top: var(--rule-hair) solid var(--color-ink); }
 .project {
   display: grid;
@@ -478,7 +403,7 @@ button { cursor: pointer; }
   .hero__col--who { grid-column: 1 / -1; }
   .hero__statement, .hero__actions { grid-column: 1 / -1; }
   .hero__statement { font-size: clamp(1.75rem, 7.4vw, 2.4rem); }
-  .reel__hint, .hero__col--stack { display: none; }
+  .hero__col--stack { display: none; }
   .hero__actions { justify-content: flex-start; }
   .portrait, .about__text, .contact__head, .form { grid-column: 1 / -1; }
   .portrait { max-width: 32rem; }

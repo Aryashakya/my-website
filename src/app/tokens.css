@@ -16,7 +16,6 @@
   --color-accent: oklch(48% 0.10 165); --color-accent-ink: oklch(99% 0.004 215); --color-focus: oklch(48% 0.10 165);
   --color-dot: color-mix(in oklab, var(--color-ink) 20%, transparent); --color-mark: color-mix(in oklab, var(--color-ink) 72%, transparent);
   --font-display: "Hedvig Letters Serif", ui-serif, Georgia, serif; --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: "Sofia Sans Extra Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
   --radius-card: 3px; --radius-pill: 3px; --rule-hair: 1px;
   --shadow-card: none;
   --shadow-sheet: 1px 2px 0 color-mix(in oklab, var(--color-ink) 7%, transparent), 10px 18px 36px -14px color-mix(in oklab, var(--color-ink) 32%, transparent);

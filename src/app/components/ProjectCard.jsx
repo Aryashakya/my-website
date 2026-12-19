@@ -29,7 +29,7 @@ const ProjectCard = ({ imgUrl, title, description, gitUrl, kind, lead }) => {
         ) : null}
       </div>
       {hasImage ? (
-        <figure className="project__shot crop">
+        <figure className="project__shot">
           <div
             className="project__slot"
             data-slot={`shot-${title.split(" ")[0].toLowerCase()}`}
