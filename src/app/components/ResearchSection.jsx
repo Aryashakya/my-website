@@ -12,7 +12,7 @@ const PAPERS = [
   {
     title: "Nepal Script Text Recognition using CRNN CTC Architecture",
     venue: "SIGUL 2024, LREC-COLING",
-    body: "The first research contribution toward digitising Nepal Script: a CRNN and CTC model with a dataset of handwritten and printed samples.",
+    body: "A first research contribution toward digitising Nepal Script: a CRNN and CTC model with a dataset of handwritten and printed samples.",
     figure: "6.65%",
     measure: "character error rate, with 13.11% word error rate",
   },

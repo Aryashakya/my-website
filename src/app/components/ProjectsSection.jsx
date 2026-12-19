@@ -6,9 +6,9 @@ import ProjectTag from "./ProjectTag";
 const projectsData = [
   {
     id: 1,
-    title: "Aakhah : Nepal Lipi Text Recognition System",
+    title: "Aakhah: Nepal Lipi Text Recognition System",
     description:
-      "A system for recognizing handwritten as well as typed texts in Nepal Lipi and converting physical documents into a digital version using the CRNN CTC architecture",
+      "A system for recognizing handwritten as well as typed texts in Nepal Lipi and converting physical documents into a digital version using the CRNN CTC architecture.",
     image: "/images/projects/aakhah.png",
     tag: ["All"],
     gitUrl: "https://aakhah.vercel.app/demo",
@@ -74,7 +74,7 @@ const ProjectsSection = () => {
     <section className="work" id="projects">
       <div className="container">
         <div className="work__head">
-          <h2>My Projects</h2>
+          <h2>Projects</h2>
           <div className="filters" role="group" aria-label="Filter projects">
             <ProjectTag
               onClick={handleTagChange}
