@@ -1,5 +1,5 @@
 /* Hallmark · shape: Index of the work, the lead project opened (swapped from the draw's Stat-Led: the page has no figures) · genre: editorial · theme: Studio (deal 1/3, seed computer-engineering-student-portfolio-a8f7·fbfca72d·2026-12-18·r0) · redesign: full
- * hero: Banner · nav: slab · footer: colophon (swapped from the draw's index columns: one page, no sitemap) · imagery: the product, 3 screenshots of the projects, and the owner's portrait · signature: the name set huge on Hedvig's true metric guides
+ * hero: Banner · nav: slab · footer: colophon (swapped from the draw's index columns: one page, no sitemap) · imagery: the product, 3 screenshots of the projects, and the owner's portrait · signature: the name cut in a basalt slab and read by a raking lamp the pointer holds (three.js, GSAP), after the owner's research on reading Nepal Script from stone
  * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · job: hire · draw: 8970e4 · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, a student portfolio argues little; the name measured like a typeface says the work is made with care, and the six projects lead the page as an index */
 /* Hallmark · dropped "Hi, I'm" and the typing loop (Arya Shakya / Web Developer / Flutter Developer) · the name is the hero's one signature; the roles are said once in the lede */
@@ -8,6 +8,8 @@
 /* Hallmark · dropped the GitHub and LinkedIn icon images · kept both links, now labelled text links with a masked glyph (26b, 40) */
 /* Hallmark · added Experience (a dated ledger) and Research (two papers, each with its measured result) from the owner's resume; dropped the Certifications tab, which the resume does not list */
 /* Hallmark · reworded "I'm currently searching for internships, my inbox is always open." to "My inbox is always open, whether it's about a role, a project or Nepal Script." · the resume shows a current role */
+/* Hallmark · replaced the metric-guide specimen hero with the name cut in stone under a raking lamp (three.js, GSAP), at the owner's ask; the heading stays real text, transparent over the carving, and shows plainly without WebGL */
+/* Hallmark · waived 77 on Research · two real papers, each with its one measured result; more mass would mean inventing material */
 /* Hallmark · waived 79 · the hero is centred in the first screen and the name already fills the measure; growing it further would clip "Shakya" */
 /* Hallmark · waived 28a · the first project screenshot sits below the fold; the LCP is the name, so the image stays lazy */
 @import "./tokens.css";
@@ -142,63 +144,36 @@ button { cursor: pointer; }
 .overlay-menu { display: flex; flex-direction: column; gap: var(--space-xs); padding-block: var(--space-md) var(--space-lg); }
 .overlay-menu .navlink { font-size: var(--text-lg); padding-block: var(--space-sm); }
 
-/* Hero: a Banner, the name on its metric guides */
+/* Hero: the name cut in a basalt slab, read by a raking lamp (three.js), the lede and actions on the stone */
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   min-height: calc(100svh - var(--nav-height));
-  align-content: center;
-  padding-block: var(--space-2xl);
+  align-content: end;
+  padding-block: var(--space-3xl) var(--space-2xl);
+  background: var(--color-stone);
+  color: var(--color-paper);
+  overflow: hidden;
 }
-.hero__inner { display: grid; gap: var(--space-2xl); }
-.specimen { position: relative; font-size: var(--name-size); }
-.specimen__name {
-  position: relative;
-  z-index: 2;
+.hero__stone { position: absolute; inset: 0; z-index: -1; }
+.hero__stone > canvas { display: block; width: 100%; height: 100%; }
+.hero__inner { display: grid; gap: var(--space-xl); }
+.hero__name {
   max-width: none;
-  font-size: 1em;
-  line-height: 1.2;
+  font-size: var(--name-size);
+  line-height: 1.1;
   letter-spacing: var(--tracking-display);
-  font-optical-sizing: auto;
   white-space: nowrap;
+  color: var(--color-paper);
 }
-.guides { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.guide {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: var(--rule-hair);
-  background: var(--color-accent);
-  transform-origin: left center;
-  animation: draw-guide var(--dur-long) var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
+.hero__word { display: inline-block; }
+@media (max-width: 48rem) {
+  .hero__name { font-size: clamp(4rem, 27vw, 8rem); line-height: 1.02; white-space: normal; }
+  .hero__word { display: block; }
 }
-/* Hedvig Letters Serif: UPM 1000, hhea 1020 and -320; at line-height 1.2 the baseline sits 0.95em down */
-.guide--ascender { top: 0.15em; }
-.guide--cap { top: 0.25em; }
-.guide--x { top: 0.43em; }
-.guide--baseline { top: 0.95em; }
-.guide--descender { top: 1.197em; }
-.guide__label {
-  position: absolute;
-  right: 0;
-  bottom: var(--space-2xs);
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.specimen__note {
-  margin-top: var(--space-sm);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-muted);
-}
-@keyframes draw-guide { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .guide { animation: none; transform: none; } }
-
+/* once the slab is cut, the heading stays for reading and selecting but the stone shows it */
+.hero:has(.hero__stone[data-ready]) .hero__name { color: transparent; }
 .hero__foot {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -206,8 +181,11 @@ button { cursor: pointer; }
   row-gap: var(--space-lg);
   align-items: end;
 }
-.hero__lead { grid-column: 1 / span 6; color: var(--color-ink-2); }
+.hero__lead { grid-column: 1 / span 6; color: var(--color-on-stone); max-width: 46ch; }
 .hero__actions { grid-column: 8 / span 5; display: flex; gap: var(--space-md); justify-content: flex-end; flex-wrap: wrap; }
+.btn--on-stone { background: transparent; color: var(--color-paper); border-color: var(--color-paper); }
+.btn--on-stone::after { border-color: color-mix(in oklab, var(--color-paper) 55%, transparent); }
+.btn--on-stone:hover { background: color-mix(in oklab, var(--color-paper) 10%, transparent); }
 
 /* About: the portrait beside the text, a switcher under it */
 .about { padding-block: var(--section-gap) var(--section-gap-s); }
@@ -278,7 +256,7 @@ button { cursor: pointer; }
 .paper__title { font-size: var(--text-title); line-height: 1.3; max-width: 30ch; }
 .paper__body { color: var(--color-ink-2); max-width: 52ch; }
 .paper__figure { display: flex; align-items: baseline; gap: var(--space-sm); margin-top: auto; padding-top: var(--space-md); }
-.paper__num { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.paper__num { font-family: var(--font-display); font-size: var(--text-3xl); line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .paper__measure { font-size: var(--text-sm); color: var(--color-muted); max-width: 24ch; }
 
 /* Work: the index of projects */
@@ -434,7 +412,6 @@ button { cursor: pointer; }
 @media (max-width: 48rem) {
   .slab__toggle { display: block; }
   .slab__menu { display: none; }
-  .guide__label { display: none; }
   .facts--skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ledger__when, .ledger__what { grid-column: 1 / -1; }
   .ledger__work, .papers { grid-template-columns: 1fr; }

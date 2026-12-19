@@ -1,38 +1,41 @@
-import React from "react";
+"use client";
+import React, { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import HeroStone from "./HeroStone";
 
-const GUIDES = [
-  { id: "ascender", label: "Ascender 800" },
-  { id: "cap", label: "Cap height 700" },
-  { id: "x", label: "x-height 520" },
-  { id: "baseline", label: "Baseline 0" },
-  { id: "descender", label: "Descender \u2212247" },
-];
+gsap.registerPlugin(useGSAP);
 
 const HeroSection = () => {
+  const root = useRef(null);
+  const name = useRef(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap
+          .timeline({ defaults: { ease: "expo.out" } })
+          .from(".hero__lead", { y: 20, autoAlpha: 0, duration: 1.2 }, 2.4)
+          .from(".hero__actions > *", { y: 14, autoAlpha: 0, duration: 1, stagger: 0.1 }, 2.6);
+      });
+    },
+    { scope: root }
+  );
+
   return (
-    <section className="hero proof">
+    <section className="hero" ref={root}>
+      <HeroStone nameRef={name} />
       <div className="container hero__inner">
-        <div className="specimen">
-          <h1 className="specimen__name">Arya Shakya</h1>
-          <div className="guides" aria-hidden="true">
-            {GUIDES.map((g, i) => (
-              <span
-                key={g.id}
-                className={`guide guide--${g.id}`}
-                style={{ "--i": i }}
-              >
-                <span className="guide__label">{g.label}</span>
-              </span>
-            ))}
-          </div>
-          <p className="specimen__note" aria-hidden="true">
-            Hedvig Letters Serif, in units of 1000
-          </p>
-        </div>
+        <h1 className="hero__name" ref={name}>
+          <span className="hero__word">Arya</span>{" "}
+          <span className="hero__word">Shakya</span>
+        </h1>
         <div className="hero__foot">
           <p className="lead hero__lead">
             Software engineer at MLExperts.ai, building AI systems with LLMs,
-            knowledge graphs and serverless infrastructure.
+            knowledge graphs and serverless infrastructure. My research teaches
+            machines to read Nepal Script cut in stone.
           </p>
           <div className="hero__actions">
             <a href="mailto:ryaashakya@gmail.com" className="btn btn--primary">
@@ -43,7 +46,7 @@ const HeroSection = () => {
               download="AryaShakyaResume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="btn"
+              className="btn btn--on-stone"
             >
               Download CV
             </a>
