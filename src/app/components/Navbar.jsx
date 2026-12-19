@@ -34,7 +34,16 @@ const Navbar = () => {
     <nav className="slab">
       <div className="container slab__row">
         <Link href={"/"} className="slab__mark" aria-label="Arya Shakya, home">
-          Arya Shakya
+          {/* The name in Nepal Script (Newa), read into English as a line passes over it */}
+          <span className="mark__word" aria-hidden="true">
+            <span className="mark__newa" lang="new">{"\u{11401}\u{1142C}\u{11442}\u{1142B}"}</span>
+            <span className="mark__latin">Arya</span>
+          </span>
+          <span className="mark__word" aria-hidden="true">
+            <span className="mark__newa" lang="new">{"\u{11431}\u{11435}\u{1140E}\u{11442}\u{1142B}"}</span>
+            <span className="mark__latin">Shakya</span>
+          </span>
+          <span className="mark__scan" aria-hidden="true" />
         </Link>
         <div className="mobile-menu slab__toggle">
           {!navbarOpen ? (

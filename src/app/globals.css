@@ -101,13 +101,41 @@ button { cursor: pointer; }
   min-height: var(--nav-height);
 }
 .slab__mark {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  letter-spacing: -0.005em;
-  line-height: 1;
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.55em;
+  padding-block: 2px;
   text-decoration: none;
   color: var(--color-paper);
   white-space: nowrap;
+  overflow: hidden;
+}
+/* The name in Nepal Script, with its English reading set small underneath */
+.mark__word { display: flex; flex-direction: column; gap: 3px; }
+.mark__newa { font-family: "Noto Sans Newa", var(--font-display); font-size: 1.375rem; line-height: 1.1; }
+.mark__latin {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: color-mix(in oklab, var(--color-paper) 72%, transparent);
+  animation: mark-read 1.4s var(--ease-out) both;
+}
+.mark__word + .mark__word .mark__latin { animation-delay: 0.35s; }
+/* a reading line that crosses the name once on load and again on hover, as in the hero band */
+.mark__scan { position: absolute; inset: 0; pointer-events: none; transform: translateX(-4px); animation: mark-scan 1.2s var(--ease-in-out) 0.1s both; }
+.mark__scan::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: color-mix(in oklab, var(--color-accent) 55%, var(--color-paper)); }
+.slab__mark:hover .mark__scan, .slab__mark:focus-visible .mark__scan { animation-name: mark-scan-again; }
+.slab__mark:hover .mark__latin, .slab__mark:focus-visible .mark__latin { animation-name: mark-read-again; }
+@keyframes mark-scan { from { transform: translateX(-4px); opacity: 1; } 85% { opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+@keyframes mark-scan-again { from { transform: translateX(-4px); opacity: 1; } 85% { opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+@keyframes mark-read { from { opacity: 0; } 40% { opacity: 0; } to { opacity: 1; } }
+@keyframes mark-read-again { from { opacity: 0.2; } 40% { opacity: 0.2; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .mark__scan { display: none; }
+  .mark__latin { animation: none; }
 }
 .slab__mark:focus-visible, .navlink:focus-visible, .slab__button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 .slab__links { display: flex; gap: var(--space-xl); }
