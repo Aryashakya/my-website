@@ -69,9 +69,9 @@ const AboutSection = () => {
         <div className="about__text">
           <h2>About Me</h2>
           <p className="about__body">
-            I&apos;m a software engineer who builds AI systems that hold up in
-            production: LLM pipelines, agentic workflows, Graph-based RAG and
-            the async Celery and Redis infrastructure under them. I work across
+            I&apos;m a software engineer who builds LLM pipelines, agentic
+            workflows, Graph-based RAG and the async Celery and Redis
+            infrastructure under them. I work across
             the stack in Django, and my research is on reading Nepal Script
             from ancient inscriptions.
           </p>
