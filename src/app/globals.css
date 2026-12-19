@@ -263,6 +263,20 @@ button { cursor: pointer; }
 .paper__figure { display: flex; align-items: baseline; gap: var(--space-sm); margin-top: auto; padding-top: var(--space-md); }
 .paper__num { font-family: var(--font-display); font-size: var(--text-3xl); line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .paper__measure { font-size: var(--text-sm); color: var(--color-muted); max-width: 24ch; }
+.paper__link {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+.paper__link:hover { text-decoration-color: var(--color-accent); }
+.paper__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.paper__where { margin-left: 0.3em; font-weight: 400; color: var(--color-muted); }
 
 /* Work: the index of projects */
 .work { padding-block: var(--section-gap-s) var(--section-gap); }
