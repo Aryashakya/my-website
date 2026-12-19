@@ -2,7 +2,7 @@
 import React, { useEffect, useRef } from "react";
 
 // A line of the resume running through a recognizer: to the right of the
-// reading line it is Nepal Script, to the left it has been read into English.
+// reading line it is written in Nepal Script, to the left it has been read into English.
 const PHRASES = [
   "Software Engineer at MLExperts.ai",
   "AI Tutor grades handwritten homework",
@@ -13,24 +13,53 @@ const PHRASES = [
   "SIGUL 2024 Nepal Script OCR",
   "B.E. Computer Engineering, Kathmandu University",
 ];
+// The same lines written in Nepal Script, spelled from a Devanagari transcription of the English
+const PHRASES_NEWA = [
+  "𑐳𑐦𑑂𑐚𑐰𑐾𑐫𑐬 𑐂𑐣𑑂𑐖𑐶𑐣𑐶𑐫𑐬 𑐊𑐚 𑐊𑐩𑐊𑐮𑐊𑐎𑑂𑐳𑐥𑐬𑑂𑐚𑑂𑐳 𑐜𑐚 𑐊𑐁𑐃",
+  "𑐊𑐁𑐃 𑐚𑑂𑐫𑐸𑐚𑐬 𑐐𑑂𑐬𑐾𑐜𑑂𑐳 𑐴𑑂𑐫𑐵𑐣𑑂𑐜𑐬𑐶𑐚𑐣 𑐴𑑀𑐩𑐰𑐬𑑂𑐎",
+  "𑐀𑐬𑑂𑐎𑐴𑐵𑐫𑐬 𑐳𑑂𑐎𑑀𑐬𑑂𑐳 𑐎𑑂𑐫𑐵𑐣𑑂𑐜𑐶𑐜𑐾𑐚𑑂𑐳 𑐰𑐶𑐠 𑐊𑐖𑐾𑐣𑑂𑐚𑑂𑐳",
+  "𑐊𑐮𑐊𑐮𑐊𑐩 𑐂𑐨𑑂𑐫𑐵𑐮𑑂𑐳 𑐊𑐣𑑂𑐜 𑐦𑐵𑐂𑐣-𑐚𑑂𑐫𑐸𑐣𑐶𑐒 𑐜𑐾𑐚𑐵𑐳𑐾𑐚𑑂𑐳",
+  "𑐊𑐩𑑀𑐬𑑂𑐚𑐾𑐎 𑐳𑐬𑑂𑐨𑐬𑐮𑐾𑐳 𑐜𑐾𑐚𑐵 𑐥𑐵𑐂𑐥𑐮𑐵𑐂𑐣",
+  "𑐊𑐮𑐁𑐬𑐃𑐳𑐷 𑑒𑑐𑑒𑑖 𑐣𑐾𑐥𑐵𑐮 𑐳𑑂𑐎𑑂𑐬𑐶𑐥𑑂𑐚 𑐀𑐣 𑐳𑑂𑐚𑑀𑐣",
+  "𑐳𑐶𑐐𑐸𑐮 𑑒𑑐𑑒𑑔 𑐣𑐾𑐥𑐵𑐮 𑐳𑑂𑐎𑑂𑐬𑐶𑐥𑑂𑐚 𑐌𑐳𑐷𑐁𑐬",
+  "𑐧𑐷.𑐃. 𑐎𑐩𑑂𑐥𑑂𑐫𑐸𑐚𑐬 𑐂𑐣𑑂𑐖𑐶𑐣𑐶𑐫𑐬𑐶𑐒, 𑐎𑐵𑐛𑐩𑐵𑐜𑑁𑑄 𑐫𑐸𑐣𑐶𑐨𑐬𑑂𑐳𑐶𑐚𑐷",
+];
 const SEP = "   ·   ";
 const H = 44; // CSS px of the band's type line
 const SCALE = 2;
 
-function seeded(seed) {
-  let s = seed >>> 0;
-  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+// Word by word, each word gets one slot as wide as its longer form, so the Nepal Script
+// turns into the same English word as it crosses the reading line.
+function pairs() {
+  const out = [];
+  PHRASES.forEach((latin, i) => {
+    const la = latin.split(" ");
+    const nb = PHRASES_NEWA[i].split(" ");
+    // "MLExperts.ai" is three words in the transcription, so the extra words join the last slot
+    while (nb.length > la.length) nb.splice(nb.length - 2, 2, nb[nb.length - 2] + " " + nb[nb.length - 1]);
+    la.forEach((w, j) => out.push([w, nb[j] ?? ""]));
+    out.push([SEP.trim(), SEP.trim()]);
+  });
+  return out;
 }
 
-// Newa letters, U+11400 to U+11434, one per Latin letter so the words keep their length
-function toNewa(text, rand) {
-  return [...text].map((ch) => (/[A-Za-z0-9]/.test(ch) ? String.fromCodePoint(0x11400 + Math.floor(rand() * 0x35)) : ch)).join("");
-}
-
-function strip(text, font, color) {
+function slots(tokens, fontA, fontB) {
   const m = document.createElement("canvas").getContext("2d");
-  m.font = font;
-  const w = Math.ceil(m.measureText(text).width);
+  m.font = fontA; const gap = m.measureText("   ").width;
+  const list = [];
+  let x = 0;
+  tokens.forEach(([ta, tb]) => {
+    m.font = fontA; const wa = m.measureText(ta).width;
+    m.font = fontB; const wb = m.measureText(tb).width;
+    const w = Math.ceil(Math.max(wa, wb) + gap);
+    list.push({ x, w });
+    x += w;
+  });
+  return { list, total: x };
+}
+
+function strip(texts, layout, font, color) {
+  const w = layout.total;
   const c = document.createElement("canvas");
   c.width = Math.min(16384, w * SCALE); c.height = H * SCALE;
   const g = c.getContext("2d");
@@ -38,7 +67,7 @@ function strip(text, font, color) {
   g.font = font;
   g.fillStyle = color;
   g.textBaseline = "middle";
-  g.fillText(text, 0, H / 2 + 1);
+  texts.forEach((t, i) => g.fillText(t, layout.list[i].x, H / 2 + 1));
   return { canvas: c, w };
 }
 
@@ -67,10 +96,12 @@ const HeroStream = () => {
       el.appendChild(renderer.domElement);
       el.dataset.live = "true";
 
-      const latin = PHRASES.join(SEP) + SEP;
-      const newa = toNewa(latin, seeded(7));
-      const a = strip(latin, '400 20px "IBM Plex Sans"', "#11161c");
-      const b = strip(newa, '400 22px "Noto Sans Newa"', "#7a6a4f");
+      const fontA = '400 20px "IBM Plex Sans"';
+      const fontB = '400 18px "Noto Sans Newa"';
+      const tokens = pairs();
+      const layout = slots(tokens, fontA, fontB);
+      const a = strip(tokens.map((t) => t[0]), layout, fontA, "#11161c");
+      const b = strip(tokens.map((t) => t[1]), layout, fontB, "#7a6a4f");
       const tA = new THREE.CanvasTexture(a.canvas);
       const tB = new THREE.CanvasTexture(b.canvas);
       [tA, tB].forEach((t) => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; });
