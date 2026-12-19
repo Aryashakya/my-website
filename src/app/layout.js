@@ -1,8 +1,21 @@
 import "./globals.css";
 
+const description =
+  "Arya Shakya, software engineer at MLExperts.ai. AI systems with LLMs and agentic workflows, and research on reading Nepal Script from stone inscriptions.";
+
 export const metadata = {
   title: "Arya Shakya",
-  description: "Arya Shakya Portfolio Website",
+  description,
+  openGraph: {
+    title: "Arya Shakya",
+    description,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Arya Shakya",
+    description,
+  },
 };
 
 export default function RootLayout({ children }) {

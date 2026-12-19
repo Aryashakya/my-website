@@ -104,7 +104,7 @@ const HeroStream = () => {
             float d = (uLine - vUv.x) * uWidth;
             float line = 1.0 - smoothstep(0.0, 1.5, abs(d));
             float wake = smoothstep(0.0, 2.0, d) * (1.0 - smoothstep(2.0, 70.0, d));
-            vec3 accent = vec3(0.94, 0.48, 0.17);
+            vec3 accent = vec3(0.01, 0.44, 0.31);
             c.rgb = mix(c.rgb, accent, wake * c.a * 0.85);
             c = mix(c, vec4(accent, 1.0), line * uOn);
             c.a *= uOn;

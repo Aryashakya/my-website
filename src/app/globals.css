@@ -13,6 +13,7 @@
 /* Hallmark · waived 79 · the hero is centred in the first screen and the name already fills the measure; growing it further would clip "Shakya" */
 /* Hallmark · waived 28a · the first project screenshot sits below the fold; the LCP is the name, so the image stays lazy */
 /* Hallmark · design pass with samber/frontend-design-deslop: body face Geist to IBM Plex Sans (Geist is on the reflex list), footer dot grid dropped (texture with no job), menu icon fixed (image-slot style caught the icon), Experience role sticks beside its long column, Contact shows the address, headings match the nav */
+/* Hallmark · accent orange to copper-patina green oklch(48% 0.10 165), at the owner's ask: 5.7:1 on paper, light text on it 6.0:1; the colour of the copper plates the research reads */
 @import "./tokens.css";
 @import "./base.css";
 
@@ -80,6 +81,7 @@ button { cursor: pointer; }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary::after { border-color: color-mix(in oklab, var(--color-accent-ink) 55%, transparent); }
 .btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
 .btn--wide { width: 100%; }
 
@@ -434,6 +436,7 @@ button { cursor: pointer; }
 .field__input:disabled { opacity: 0.55; cursor: not-allowed; }
 .field__input--area { min-height: 144px; resize: vertical; line-height: 1.5; }
 .form__status { min-height: 1lh; font-size: var(--text-sm); color: var(--color-success); }
+.form__status--error { color: var(--color-error); }
 
 /* Footer: one colophon line, plain paper */
 .footer { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-ink); }
