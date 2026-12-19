@@ -1,5 +1,5 @@
 /* Hallmark · shape: Index of the work, the lead project opened (swapped from the draw's Stat-Led: the page has no figures) · genre: editorial · theme: Studio (deal 1/3, seed computer-engineering-student-portfolio-a8f7·fbfca72d·2026-12-18·r0) · redesign: full
- * hero: Banner · nav: slab · footer: colophon (swapped from the draw's index columns: one page, no sitemap) · imagery: the product, 3 screenshots of the projects, and the owner's portrait · signature: the resume read like a scan, each job and paper boxed, swept clean by a recognizer and joined to its tools in a knowledge graph (three.js, GSAP)
+ * hero: Banner · nav: slab · footer: colophon (swapped from the draw's index columns: one page, no sitemap) · imagery: the product, 3 screenshots of the projects, and the owner's portrait · signature: the resume set out on the first screen in five columns over one statement, with a draggable three.js reel of the project screens that bends with speed and colours the frame in focus (GSAP)
  * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · job: hire · draw: 8970e4 · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, a student portfolio argues little; the name measured like a typeface says the work is made with care, and the six projects lead the page as an index */
 /* Hallmark · dropped "Hi, I'm" and the typing loop (Arya Shakya / Web Developer / Flutter Developer) · the name is the hero's one signature; the roles are said once in the lede */
@@ -8,7 +8,7 @@
 /* Hallmark · dropped the GitHub and LinkedIn icon images · kept both links, now labelled text links with a masked glyph (26b, 40) */
 /* Hallmark · added Experience (a dated ledger) and Research (two papers, each with its measured result) from the owner's resume; dropped the Certifications tab, which the resume does not list */
 /* Hallmark · reworded "I'm currently searching for internships, my inbox is always open." to "My inbox is always open, whether it's about a role, a project or Nepal Script." · the resume shows a current role */
-/* Hallmark · replaced the metric-guide hero, then the stone-carved name, with the resume read into a knowledge graph (three.js, GSAP), at the owner's ask; the heading and lede stay real text, and the graph is decoration (aria-hidden) since every entry is on the page below */
+/* Hallmark · replaced the metric-guide hero, then the stone-carved name and a resume graph, with the resume in columns and a reel of the work, at the owner's ask and after a look at award-winning portfolios; the reel is aria-hidden and its caption is a real link, since every project is listed below */
 /* Hallmark · waived 77 on Research · two real papers, each with its one measured result; more mass would mean inventing material */
 /* Hallmark · waived 79 · the hero is centred in the first screen and the name already fills the measure; growing it further would clip "Shakya" */
 /* Hallmark · waived 28a · the first project screenshot sits below the fold; the LCP is the name, so the image stays lazy */
@@ -144,33 +144,77 @@ button { cursor: pointer; }
 .overlay-menu { display: flex; flex-direction: column; gap: var(--space-xs); padding-block: var(--space-md) var(--space-lg); }
 .overlay-menu .navlink { font-size: var(--text-lg); padding-block: var(--space-sm); }
 
-/* Hero: the resume read like a scan, each entry boxed, swept clean and joined to its tools (three.js, GSAP) */
+/* Hero: the resume on the first screen in five columns, one statement, and a reel of the real work (three.js, GSAP) */
 .hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
+  grid-template-rows: auto 1fr;
   min-height: calc(100svh - var(--nav-height));
-  align-content: center;
-  padding-block: var(--space-3xl);
-  background: var(--color-stone);
-  color: var(--color-paper);
+  padding-top: var(--space-xl);
+  background: var(--color-paper);
   overflow: hidden;
 }
-.hero__graph { position: absolute; inset: 0; z-index: -1; }
-.hero__graph > canvas { display: block; width: 100%; height: 100%; }
-.hero__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
-.hero__text { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--space-lg); }
-.hero__name {
-  font-size: clamp(3.25rem, 6.4vw, 6.5rem);
-  line-height: 1.02;
-  letter-spacing: var(--tracking-display);
-  color: var(--color-paper);
+.hero__inner { display: grid; gap: var(--space-xl); align-content: start; }
+.hero__cols {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-lg);
 }
-.hero__lead { color: var(--color-on-stone); max-width: 40ch; }
-.hero__actions { display: flex; gap: var(--space-md); flex-wrap: wrap; margin-top: var(--space-xs); }
-.btn--on-stone { background: transparent; color: var(--color-paper); border-color: var(--color-paper); }
-.btn--on-stone::after { border-color: color-mix(in oklab, var(--color-paper) 55%, transparent); }
-.btn--on-stone:hover { background: color-mix(in oklab, var(--color-paper) 10%, transparent); }
+/* the resume read from Nepal Script into English, across a ruled band */
+.stream {
+  position: relative;
+  height: 44px;
+  margin-top: calc(var(--space-xl) * -0.5);
+  border-block: var(--rule-hair) solid var(--color-ink);
+}
+.stream > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.hero__col { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; }
+.hero__name { font-size: var(--text-xl); line-height: 1.05; letter-spacing: var(--tracking-display); }
+.hero__role { font-size: var(--text-sm); color: var(--color-muted); }
+.hero__head {
+  display: flex; align-items: center; gap: var(--space-xs);
+  font-size: var(--text-sm); font-weight: 500; color: var(--color-muted);
+}
+.hero__head::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+.hero__lines { display: grid; gap: var(--space-3xs); font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink); }
+.hero__middle {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-lg);
+  align-items: end;
+}
+.hero__statement {
+  grid-column: 1 / span 8;
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+}
+.hero__actions { grid-column: 9 / span 4; display: flex; gap: var(--space-sm); justify-content: flex-end; flex-wrap: wrap; }
+
+.reel { position: relative; display: grid; grid-template-rows: auto minmax(240px, 1fr); margin-top: var(--space-lg); }
+.reel__caption {
+  display: flex; align-items: baseline; gap: var(--space-md); flex-wrap: wrap;
+  padding-block: var(--space-sm);
+  font-size: var(--text-sm);
+}
+.reel__caption [data-reel-title] { font-weight: 500; color: var(--color-ink); }
+.reel__caption [data-reel-link] { color: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-rule); }
+.reel__caption [data-reel-link]:hover { text-decoration-color: var(--color-accent); }
+.reel__caption [data-reel-link]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.reel__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); align-self: center; }
+.reel__hint { margin-left: auto; color: var(--color-muted); font-size: var(--text-xs); }
+.reel__stage { position: relative; min-height: 220px; cursor: grab; touch-action: pan-y; }
+.reel__stage:active { cursor: grabbing; }
+.reel__fallback { display: flex; gap: var(--space-md); height: 100%; padding-inline: var(--gutter, 24px); overflow: hidden; }
+.reel__fallback img { height: 100%; max-height: 260px; width: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--radius-card); }
+.reel__stage[data-ready] .reel__fallback { display: none; }
+.reel:not(:has(.reel__stage[data-ready])) .reel__hint { display: none; }
+@media (prefers-reduced-motion: reduce) { .reel__hint { display: none; } }
+.reel__stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
 /* About: the portrait beside the text, a switcher under it */
 .about { padding-block: var(--section-gap) var(--section-gap-s); }
@@ -385,8 +429,12 @@ button { cursor: pointer; }
 
 /* Under 60rem everything stacks in reading order */
 @media (max-width: 60rem) {
-  .hero { align-content: end; padding-top: 56svh; }
-  .hero__text { grid-column: 1 / -1; }
+  .hero__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero__col--who { grid-column: 1 / -1; }
+  .hero__statement, .hero__actions { grid-column: 1 / -1; }
+  .hero__statement { font-size: clamp(1.75rem, 7.4vw, 2.4rem); }
+  .reel__hint, .hero__col--stack { display: none; }
+  .hero__actions { justify-content: flex-start; }
   .portrait, .about__text, .contact__head, .form { grid-column: 1 / -1; }
   .portrait { max-width: 32rem; }
   .project__text, .project__shot,
