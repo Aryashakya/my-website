@@ -13,7 +13,7 @@
   --color-ink: oklch(16% 0.032 250); --color-ink-2: oklch(34% 0.022 245); --color-muted: oklch(49% 0.018 240);
   --color-rule: oklch(84% 0.010 225);
   --color-stone: oklch(20.5% 0.006 200); --color-on-stone: oklch(90% 0.008 215);
-  --color-accent: oklch(68% 0.172 50); --color-accent-ink: oklch(16% 0.032 250); --color-focus: oklch(52% 0.15 48);
+  --color-accent: oklch(48% 0.10 165); --color-accent-ink: oklch(99% 0.004 215); --color-focus: oklch(48% 0.10 165);
   --color-dot: color-mix(in oklab, var(--color-ink) 20%, transparent); --color-mark: color-mix(in oklab, var(--color-ink) 72%, transparent);
   --font-display: "Hedvig Letters Serif", ui-serif, Georgia, serif; --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "Sofia Sans Extra Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
