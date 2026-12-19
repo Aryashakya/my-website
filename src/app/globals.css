@@ -434,3 +434,11 @@ button { cursor: pointer; }
   .ledger__when { position: static; }
   .ledger__work, .papers { grid-template-columns: 1fr; }
 }
+
+/* Missing page */
+.lost { min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding-block: var(--space-3xl); }
+.lost__inner { display: grid; gap: var(--space-md); justify-items: start; max-width: 40rem; }
+.lost__code { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.lost__title { font-family: var(--font-display); font-size: var(--text-3xl); line-height: 1.05; letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.lost__body { font-size: var(--text-md); color: var(--color-muted); max-width: 32rem; }
+.lost__actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-xs); }

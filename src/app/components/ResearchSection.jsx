@@ -1,6 +1,6 @@
 import React from "react";
 
-const PAPERS = [
+export const PAPERS = [
   {
     title:
       "Nepal Script Text Recognition from Ancient Artifacts: Challenges and Opportunities",
