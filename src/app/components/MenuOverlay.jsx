@@ -1,8 +1,8 @@
 import React from "react";
 import NavLink from "./NavLink";
-const MenuOverlay = ({ links }) => {
+const MenuOverlay = ({ links, onPick }) => {
   return (
-    <ul className="container overlay-menu">
+    <ul className="container overlay-menu" onClick={onPick}>
       {links.map((link, index) => (
         <li key={index}>
           <NavLink href={link.path} title={link.title} />

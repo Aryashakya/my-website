@@ -78,7 +78,7 @@ const Navbar = () => {
           </ul>
         </div>
       </div>
-      {navbarOpen ? <MenuOverlay links={navLinks} /> : null}
+      {navbarOpen ? <MenuOverlay links={navLinks} onPick={(e) => { if (e.target.closest("a")) setNavbarOpen(false); }} /> : null}
     </nav>
   );
 };

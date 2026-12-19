@@ -20,10 +20,11 @@ const SmoothScroll = () => {
       const target = id ? document.getElementById(id) : null;
       if (!target) return;
       event.preventDefault();
+      history.pushState(null, "", `#${id}`);
+      // Wait a frame so the phone menu has closed and the layout has settled.
       // Lenis reads the CSS scroll-padding-top itself, so the sticky nav never
       // covers a section after a jump.
-      lenis.scrollTo(target);
-      history.pushState(null, "", `#${id}`);
+      requestAnimationFrame(() => lenis.scrollTo(target));
       // Move keyboard focus to the section, as a normal anchor jump does.
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
