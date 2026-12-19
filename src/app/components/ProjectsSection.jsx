@@ -44,7 +44,7 @@ const projectsData = [
     id: 5,
     title: "Financial Calculator",
     description:
-      "A mobile application built using Flutter that can be used to calculate taxes such as income taxes and vehicle taxes, and interest payments (EMI).",
+      "A mobile application built using Flutter that calculates taxes such as income taxes and vehicle taxes, and interest payments (EMI).",
     image: "",
     tag: ["All", "Mobile"],
     gitUrl: "https://github.com/SarinSthapit/Financial-Calculator",
