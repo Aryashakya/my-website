@@ -71,42 +71,43 @@ const ProjectsSection = () => {
   );
 
   return (
-    <>
-      <h2
-        className="text-center text-4xl font-bold text-white mt-4 mb-8 md:mb-12"
-        id="projects"
-      >
-        My Projects
-      </h2>
-      <div className="text-white flex flex-row justify-center items-center gap-2 py-6">
-        <ProjectTag
-          onClick={handleTagChange}
-          name="All"
-          isSelected={tag === "All"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Web"
-          isSelected={tag === "Web"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Mobile"
-          isSelected={tag === "Mobile"}
-        />
+    <section className="work" id="projects">
+      <div className="container">
+        <div className="work__head">
+          <h2>My Projects</h2>
+          <div className="filters" role="group" aria-label="Filter projects">
+            <ProjectTag
+              onClick={handleTagChange}
+              name="All"
+              isSelected={tag === "All"}
+            />
+            <ProjectTag
+              onClick={handleTagChange}
+              name="Web"
+              isSelected={tag === "Web"}
+            />
+            <ProjectTag
+              onClick={handleTagChange}
+              name="Mobile"
+              isSelected={tag === "Mobile"}
+            />
+          </div>
+        </div>
+        <ul className="index">
+          {filteredProjects.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              title={project.title}
+              description={project.description}
+              imgUrl={project.image}
+              gitUrl={project.gitUrl}
+              kind={project.tag.find((t) => t !== "All")}
+              lead={index === 0 && Boolean(project.image)}
+            />
+          ))}
+        </ul>
       </div>
-      <div className="grid md:grid-cols-3 gap-8 md:gap-12">
-        {filteredProjects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            title={project.title}
-            description={project.description}
-            imgUrl={project.image}
-            gitUrl={project.gitUrl}
-          />
-        ))}
-      </div>
-    </>
+    </section>
   );
 };
 

@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Index (swapped from Stat-Led)",
+  "theme": "Studio",
+  "axes": "light/roman-serif/warm",
+  "hero": "Banner",
+  "nav": "slab",
+  "footer": "colophon",
+  "imagery": "product screenshots + portrait",
+  "entry": "metric guides draw across once",
+  "fingerprint": "Left-margin|Asymmetric spans|Hairline|Solid|Tightly cropped to the grid|Horizontal sweep",
+  "sections": [
+   "hero",
+   "about",
+   "projects index",
+   "contact",
+   "colophon"
+  ],
+  "signature": "name set on Hedvig metric guides",
+  "waived": [
+   "79",
+   "28a"
+  ],
+  "prompt": "Redesign it",
+  "date": "2026-12-18"
+ }
+]
