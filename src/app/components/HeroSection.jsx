@@ -31,7 +31,7 @@ const HeroSection = () => {
         </div>
         <div className="hero__foot">
           <p className="lead hero__lead">
-            Software engineer at Ramailo Tech, building AI systems with LLMs,
+            Software engineer at MLExperts.ai, building AI systems with LLMs,
             knowledge graphs and serverless infrastructure.
           </p>
           <div className="hero__actions">

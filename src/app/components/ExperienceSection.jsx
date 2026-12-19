@@ -2,7 +2,7 @@ import React from "react";
 
 const ROLES = [
   {
-    company: "Ramailo Tech (OPC) Pvt. Ltd.",
+    company: "MLExperts.ai",
     role: "Software Engineer (SD2)",
     dates: "May 2024 to now",
     summary:
@@ -29,7 +29,7 @@ const ROLES = [
     ],
   },
   {
-    company: "Ramailo Tech (OPC) Pvt. Ltd.",
+    company: "MLExperts.ai",
     role: "Full Stack Intern",
     dates: "Feb 2024 to Apr 2024",
     summary:
