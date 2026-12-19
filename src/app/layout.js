@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
         />
         <link
           rel="preload"
-          href="/fonts/geist-latin.woff2"
+          href="/fonts/ibm-plex-sans-400-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

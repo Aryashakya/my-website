@@ -67,7 +67,7 @@ const AboutSection = () => {
           </div>
         </figure>
         <div className="about__text">
-          <h2>About Me</h2>
+          <h2>About</h2>
           <p className="about__body">
             I&apos;m a software engineer who builds LLM pipelines, agentic
             workflows, graph-based RAG and the async Celery and Redis

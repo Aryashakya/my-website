@@ -38,6 +38,9 @@ const EmailSection = () => {
           <p className="lead contact__lead">
             My inbox is always open, whether it&apos;s about a role, a project or Nepal Script.
           </p>
+          <a href="mailto:ryaashakya@gmail.com" className="contact__mail">
+            ryaashakya@gmail.com
+          </a>
           <ul className="socials">
             <li>
               <Link href="https://github.com/Aryashakya" className="social">

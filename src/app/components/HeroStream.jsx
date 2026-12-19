@@ -52,7 +52,7 @@ const HeroStream = () => {
 
     (async () => {
       const [THREE, { gsap }] = await Promise.all([import("three"), import("gsap")]);
-      await Promise.all([document.fonts.load("400 20px Geist"), document.fonts.load('400 22px "Noto Sans Newa"', "\u{11400}")]).catch(() => {});
+      await Promise.all([document.fonts.load('400 20px "IBM Plex Sans"'), document.fonts.load('400 22px "Noto Sans Newa"', "\u{11400}")]).catch(() => {});
       if (disposed || !el) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -65,10 +65,11 @@ const HeroStream = () => {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setClearColor(0x000000, 0);
       el.appendChild(renderer.domElement);
+      el.dataset.live = "true";
 
       const latin = PHRASES.join(SEP) + SEP;
       const newa = toNewa(latin, seeded(7));
-      const a = strip(latin, "400 20px Geist", "#11161c");
+      const a = strip(latin, '400 20px "IBM Plex Sans"', "#11161c");
       const b = strip(newa, '400 22px "Noto Sans Newa"', "#7a6a4f");
       const tA = new THREE.CanvasTexture(a.canvas);
       const tB = new THREE.CanvasTexture(b.canvas);
@@ -170,13 +171,18 @@ const HeroStream = () => {
         renderer.dispose();
         renderer.forceContextLoss();
         renderer.domElement.remove();
+        delete el.dataset.live;
       };
     })();
 
     return () => { disposed = true; cleanup(); };
   }, []);
 
-  return <div ref={mount} className="stream" aria-hidden="true" />;
+  return (
+    <div ref={mount} className="stream" aria-hidden="true">
+      <p className="stream__still">{PHRASES.join(SEP)}</p>
+    </div>
+  );
 };
 
 export default HeroStream;

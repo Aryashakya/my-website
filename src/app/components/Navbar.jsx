@@ -45,7 +45,7 @@ const Navbar = () => {
               aria-label="Open the menu"
               aria-expanded="false"
             >
-              <Bars3Icon className="slab__icon" aria-hidden="true" />
+              <Bars3Icon className="slab__icon" aria-hidden="true" data-slot={undefined} />
             </button>
           ) : (
             <button
@@ -55,7 +55,7 @@ const Navbar = () => {
               aria-label="Close the menu"
               aria-expanded="true"
             >
-              <XMarkIcon className="slab__icon" aria-hidden="true" />
+              <XMarkIcon className="slab__icon" aria-hidden="true" data-slot={undefined} />
             </button>
           )}
         </div>

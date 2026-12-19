@@ -74,7 +74,7 @@ const ProjectsSection = () => {
     <section className="work" id="projects">
       <div className="container">
         <div className="work__head">
-          <h2>My Projects</h2>
+          <h2>Projects</h2>
           <div className="filters" role="group" aria-label="Filter projects">
             <ProjectTag
               onClick={handleTagChange}
