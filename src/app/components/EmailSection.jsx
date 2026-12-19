@@ -36,7 +36,7 @@ const EmailSection = () => {
         <div className="contact__head">
           <h2>Let&apos;s Connect</h2>
           <p className="lead contact__lead">
-            I&apos;m currently searching for internships, my inbox is always open.
+            My inbox is always open, whether itI&apos;m currently searching for internships, my inbox is always open.apos;s about a role, a project or Nepal Script.
           </p>
           <ul className="socials">
             <li>

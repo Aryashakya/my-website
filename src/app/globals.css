@@ -6,6 +6,8 @@
 /* Hallmark · reworded "A final year student currently pursuing Computer Engineering degree at Kathmandu University, Dhulikhel." to "Final-year Computer Engineering student at Kathmandu University, building web and Flutter apps." · 58 hero sentence budget */
 /* Hallmark · replaced the "LOGO" placeholder in the nav and footer with the owner's name · placeholder copy */
 /* Hallmark · dropped the GitHub and LinkedIn icon images · kept both links, now labelled text links with a masked glyph (26b, 40) */
+/* Hallmark · added Experience (a dated ledger) and Research (two papers, each with its measured result) from the owner's resume; dropped the Certifications tab, which the resume does not list */
+/* Hallmark · reworded "I'm currently searching for internships, my inbox is always open." to "My inbox is always open, whether it's about a role, a project or Nepal Script." · the resume shows a current role */
 /* Hallmark · waived 79 · the hero is centred in the first screen and the name already fills the measure; growing it further would clip "Shakya" */
 /* Hallmark · waived 28a · the first project screenshot sits below the fold; the LCP is the name, so the image stays lazy */
 @import "./tokens.css";
@@ -241,6 +243,44 @@ button { cursor: pointer; }
 .facts > li { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); }
 .facts--skills { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); }
 
+/* Experience: a dated ledger, the dates in the margin */
+.experience { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
+.experience__title { margin-bottom: var(--space-2xl); }
+.ledger { padding: 0; margin: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
+.ledger__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-md);
+  padding-block: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.ledger__when { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: var(--space-2xs); }
+.ledger__dates { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.ledger__role { font-size: var(--text-title); }
+.ledger__company { color: var(--color-ink-2); }
+.ledger__what { grid-column: 6 / span 7; display: flex; flex-direction: column; gap: var(--space-lg); }
+.ledger__summary { font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink); max-width: 56ch; }
+.ledger__work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+.ledger__work > li { display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.ledger__work p { color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.55; }
+.ledger__name { margin: 0; font-family: var(--font-body); font-size: 1rem; font-weight: 500; }
+.ledger__name a { text-decoration: underline; text-decoration-color: var(--color-rule); transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.ledger__name a:hover { text-decoration-color: var(--color-accent); }
+.ledger__name a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* Research: two papers side by side, each with its one measured result */
+.research { padding-block: var(--section-gap-s); }
+.research__title { margin-bottom: var(--space-2xl); }
+.papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); }
+.paper { display: flex; flex-direction: column; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+.paper__venue { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.paper__title { font-size: var(--text-title); line-height: 1.3; max-width: 30ch; }
+.paper__body { color: var(--color-ink-2); max-width: 52ch; }
+.paper__figure { display: flex; align-items: baseline; gap: var(--space-sm); margin-top: auto; padding-top: var(--space-md); }
+.paper__num { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.paper__measure { font-size: var(--text-sm); color: var(--color-muted); max-width: 24ch; }
+
 /* Work: the index of projects */
 .work { padding-block: var(--section-gap-s) var(--section-gap); }
 .work__head {
@@ -396,4 +436,6 @@ button { cursor: pointer; }
   .slab__menu { display: none; }
   .guide__label { display: none; }
   .facts--skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ledger__when, .ledger__what { grid-column: 1 / -1; }
+  .ledger__work, .papers { grid-template-columns: 1fr; }
 }

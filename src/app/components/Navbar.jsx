@@ -11,6 +11,14 @@ const navLinks = [
     path: "#about",
   },
   {
+    title: "Experience",
+    path: "#experience",
+  },
+  {
+    title: "Research",
+    path: "#research",
+  },
+  {
     title: "Projects",
     path: "#projects",
   },
