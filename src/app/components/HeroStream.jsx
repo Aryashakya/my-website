@@ -7,7 +7,7 @@ const PHRASES = [
   "Software Engineer at MLExperts.ai",
   "AI Tutor grades handwritten homework",
   "Orchire scores candidates with agents",
-  "ConsoliDocs LLM evals and datasets",
+  "LLM evals and fine-tuning datasets",
   "Amortec serverless data pipeline",
   "LREC 2026 Nepal Script on stone",
   "SIGUL 2024 Nepal Script OCR",

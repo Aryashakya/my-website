@@ -68,7 +68,7 @@ const EmailSection = () => {
               id="email"
               required
               autoComplete="email"
-              placeholder="abc@gmail.com"
+              placeholder="you@example.com"
               className="field__input"
             />
           </div>
