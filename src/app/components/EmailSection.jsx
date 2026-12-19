@@ -34,7 +34,7 @@ const EmailSection = () => {
     <section className="contact" id="contact">
       <div className="container contact__grid">
         <div className="contact__head">
-          <h2>Let&apos;s Connect</h2>
+          <h2>Contact</h2>
           <p className="lead contact__lead">
             My inbox is always open, whether it&apos;s about a role, a project or Nepal Script.
           </p>

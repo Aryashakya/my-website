@@ -6,9 +6,9 @@ import ProjectTag from "./ProjectTag";
 const projectsData = [
   {
     id: 1,
-    title: "Aakhah : Nepal Lipi Text Recognition System",
+    title: "Aakhah: Nepal Lipi Text Recognition System",
     description:
-      "A system for recognizing handwritten as well as typed texts in Nepal Lipi and converting physical documents into a digital version using the CRNN CTC architecture",
+      "A system for recognizing handwritten as well as typed texts in Nepal Lipi and converting physical documents into a digital version using the CRNN CTC architecture.",
     image: "/images/projects/aakhah.png",
     tag: ["All"],
     gitUrl: "https://aakhah.vercel.app/demo",
