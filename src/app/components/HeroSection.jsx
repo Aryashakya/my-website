@@ -2,13 +2,12 @@
 import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import HeroStone from "./HeroStone";
+import HeroGraph from "./HeroGraph";
 
 gsap.registerPlugin(useGSAP);
 
 const HeroSection = () => {
   const root = useRef(null);
-  const name = useRef(null);
 
   useGSAP(
     () => {
@@ -16,8 +15,9 @@ const HeroSection = () => {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap
           .timeline({ defaults: { ease: "expo.out" } })
-          .from(".hero__lead", { y: 20, autoAlpha: 0, duration: 1.2 }, 0.9)
-          .from(".hero__actions > *", { y: 14, autoAlpha: 0, duration: 1, stagger: 0.1 }, 1.1);
+          .from(".hero__name", { y: 28, autoAlpha: 0, duration: 1.2 }, 0.1)
+          .from(".hero__lead", { y: 18, autoAlpha: 0, duration: 1.1 }, 0.3)
+          .from(".hero__actions > *", { y: 12, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 0.45);
       });
     },
     { scope: root }
@@ -25,17 +25,14 @@ const HeroSection = () => {
 
   return (
     <section className="hero" ref={root}>
-      <HeroStone nameRef={name} />
+      <HeroGraph />
       <div className="container hero__inner">
-        <h1 className="hero__name" ref={name}>
-          <span className="hero__word">Arya</span>{" "}
-          <span className="hero__word">Shakya</span>
-        </h1>
-        <div className="hero__foot">
+        <div className="hero__text">
+          <h1 className="hero__name">Arya Shakya</h1>
           <p className="lead hero__lead">
-            Software engineer at MLExperts.ai, building AI systems with LLMs,
-            knowledge graphs and serverless infrastructure. My research teaches
-            machines to read Nepal Script cut in stone.
+            Software engineer at MLExperts.ai. I build LLM systems, agentic
+            workflows and knowledge graphs, and my research teaches machines to
+            read Nepal Script.
           </p>
           <div className="hero__actions">
             <a href="mailto:ryaashakya@gmail.com" className="btn btn--primary">
