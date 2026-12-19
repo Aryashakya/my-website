@@ -7,7 +7,7 @@ export async function POST(req, res) {
   try {
     // Created per request so a build without RESEND_API_KEY (a preview) still succeeds.
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const data = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: fromEmail,
       to: ["ryaashakya@gmail.com", email],
       subject: subject,
@@ -21,8 +21,10 @@ export async function POST(req, res) {
       ),
     });
 
+    // Resend reports a failed send in `error` rather than throwing.
+    if (error) return Response.json({ error }, { status: 502 });
     return Response.json(data);
   } catch (error) {
-    return Response.json({ error });
+    return Response.json({ error: String(error?.message || error) }, { status: 500 });
   }
 }

@@ -436,6 +436,7 @@ button { cursor: pointer; }
 .field__input:disabled { opacity: 0.55; cursor: not-allowed; }
 .field__input--area { min-height: 144px; resize: vertical; line-height: 1.5; }
 .form__status { min-height: 1lh; font-size: var(--text-sm); color: var(--color-success); }
+.form__status--error { color: var(--color-error); }
 
 /* Footer: one colophon line, plain paper */
 .footer { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-ink); }

@@ -4,8 +4,8 @@ import React, { useEffect, useRef } from "react";
 // A reel of the real work: the project screens on a gently curved strip.
 // It drifts on its own, follows a drag or a sideways scroll, and bends with speed.
 const SHOTS = [
-  { src: "/images/projects/aakhah.png", title: "Aakhah, Nepal Lipi text recognition", href: "https://aakhah.vercel.app/demo", label: "Open the demo" },
-  { src: "/images/projects/laptey.png", title: "Food Delivery Website", href: "https://github.com/ashutoshbr/Laptey", label: "Source on GitHub" },
+  { src: "/images/projects/aakhah.png", title: "Aakhah, Nepal Lipi text recognition", href: null, label: "" },
+  { src: "/images/projects/laptey.webp", title: "Food Delivery Website", href: "https://github.com/ashutoshbr/Laptey", label: "Source on GitHub" },
   { src: "/images/projects/eledger.png", title: "eLedger", href: "https://github.com/ashutoshbr/e-Ledger", label: "Source on GitHub" },
 ];
 
@@ -169,7 +169,7 @@ const HeroReel = ({ captionRef }) => {
         ctx.add(() =>
           gsap.timeline()
             .to([t, a], { autoAlpha: 0, y: -6, duration: 0.18, ease: "power1.in" })
-            .add(() => { t.textContent = s.title; a.textContent = s.label; a.href = s.href; })
+            .add(() => { t.textContent = s.title; a.hidden = !s.href; if (s.href) { a.textContent = s.label; a.href = s.href; } })
             .to([t, a], { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" })
         );
       };

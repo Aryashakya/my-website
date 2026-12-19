@@ -22,9 +22,11 @@ const ProjectCard = ({ imgUrl, title, description, gitUrl, kind, lead }) => {
         <h3 className="project__title">{title}</h3>
         {kind ? <p className="project__kind">{kind}</p> : null}
         <p className="project__body">{description}</p>
-        <Link href={gitUrl} className="project__link">
-          {linkLabel(gitUrl)}
-        </Link>
+        {gitUrl ? (
+          <Link href={gitUrl} className="project__link">
+            {linkLabel(gitUrl)}
+          </Link>
+        ) : null}
       </div>
       {hasImage ? (
         <figure className="project__shot crop">

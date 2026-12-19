@@ -97,7 +97,7 @@ const HeroSection = () => {
         <div className="container reel__caption" ref={caption}>
           <span className="reel__dot" aria-hidden="true" />
           <span data-reel-title>Aakhah, Nepal Lipi text recognition</span>
-          <a data-reel-link href="https://aakhah.vercel.app/demo" target="_blank" rel="noreferrer">
+          <a data-reel-link hidden target="_blank" rel="noreferrer">
             Open the demo
           </a>
           <span className="reel__hint">Drag to look through the work</span>

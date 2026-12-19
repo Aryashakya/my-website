@@ -3,7 +3,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 
 const EmailSection = () => {
-  const [emailSubmitted, setEmailSubmitted] = useState(false);
+  // idle, sending, sent or failed
+  const [status, setStatus] = useState("idle");
   const handleSubmit = async (e) => {
     e.preventDefault();
     const data = {
@@ -22,12 +23,12 @@ const EmailSection = () => {
       body: JSONdata,
     };
 
-    const response = await fetch(endpoint, options);
-
-    const resData = await response.json();
-    if (response.status === 200) {
-      console.log("Message sent.");
-      setEmailSubmitted(true);
+    setStatus("sending");
+    try {
+      const response = await fetch(endpoint, options);
+      setStatus(response.ok ? "sent" : "failed");
+    } catch {
+      setStatus("failed");
     }
   };
   return (
@@ -95,11 +96,12 @@ const EmailSection = () => {
               placeholder="Leave a message"
             ></textarea>
           </div>
-          <button type="submit" className="btn btn--primary btn--wide">
-            Send Message
+          <button type="submit" className="btn btn--primary btn--wide" disabled={status === "sending"}>
+            {status === "sending" ? "Sending…" : "Send Message"}
           </button>
-          <p className="form__status" aria-live="polite">
-            {emailSubmitted ? "Email sent successfully!" : ""}
+          <p className={`form__status${status === "failed" ? " form__status--error" : ""}`} aria-live="polite">
+            {status === "sent" ? "Email sent successfully!" : ""}
+            {status === "failed" ? "The message didn't send. You can email me at ryaashakya@gmail.com instead." : ""}
           </p>
         </form>
       </div>

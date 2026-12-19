@@ -11,7 +11,7 @@ const projectsData = [
       "A system for recognizing handwritten as well as typed texts in Nepal Lipi and converting physical documents into a digital version using the CRNN CTC architecture.",
     image: "/images/projects/aakhah.png",
     tag: ["All"],
-    gitUrl: "https://aakhah.vercel.app/demo",
+    gitUrl: null,
   },
   {
     id: 2,
@@ -20,14 +20,14 @@ const projectsData = [
       " A cross-platform mobile application built using Flutter and Firebase that provides a medium to learn and share information related to cultural heritage.",
     image: "",
     tag: ["All", "Mobile"],
-    gitUrl: "#projects",
+    gitUrl: null,
   },
   {
     id: 3,
     title: "Food Delivery Website",
     description:
       "A food delivery website built using MongoDB, Expressjs, and NodeJS for viewing and ordering food, along with an admin panel to manage orders.",
-    image: "/images/projects/laptey.png",
+    image: "/images/projects/laptey.webp",
     tag: ["All", "Web"],
     gitUrl: "https://github.com/ashutoshbr/Laptey",
   },
