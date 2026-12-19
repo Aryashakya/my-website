@@ -14,7 +14,6 @@ const ROLES = [
       },
       {
         name: "Orchire",
-        url: "https://orchire.ai",
         body: "An agentic workflow for resume parsing and candidate scoring, built on LangChain, Django REST APIs, Celery and Redis.",
       },
       {
