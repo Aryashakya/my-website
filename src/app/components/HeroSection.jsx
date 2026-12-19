@@ -16,8 +16,8 @@ const HeroSection = () => {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap
           .timeline({ defaults: { ease: "expo.out" } })
-          .from(".hero__lead", { y: 20, autoAlpha: 0, duration: 1.2 }, 2.4)
-          .from(".hero__actions > *", { y: 14, autoAlpha: 0, duration: 1, stagger: 0.1 }, 2.6);
+          .from(".hero__lead", { y: 20, autoAlpha: 0, duration: 1.2 }, 0.9)
+          .from(".hero__actions > *", { y: 14, autoAlpha: 0, duration: 1, stagger: 0.1 }, 1.1);
       });
     },
     { scope: root }

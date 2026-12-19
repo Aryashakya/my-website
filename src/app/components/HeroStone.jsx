@@ -27,6 +27,7 @@ function carve(w, h, layout) {
   g.fillStyle = "#fff";
   g.font = FONT.replace("100px", `${layout.size}px`);
   g.textBaseline = "alphabetic";
+  if ("letterSpacing" in g) g.letterSpacing = `${layout.tracking}px`;
   // a cut is wider at the surface than at its floor: stack blurred passes
   const passes = [
     { blur: layout.size * 0.028, alpha: 0.55 },
@@ -169,7 +170,8 @@ const HeroStone = ({ nameRef }) => {
               };
             })
           : [{ text: "Arya Shakya", x: tw * 0.06, y: th * 0.55 }];
-        const layout = { size, words };
+        const ls = heading ? parseFloat(getComputedStyle(heading).letterSpacing) : 0;
+        const layout = { size, words, tracking: (Number.isFinite(ls) ? ls : 0) * scale };
         const box = heading?.getBoundingClientRect();
         const old = [material.map, material.normalMap];
         const t = textures(THREE, tw, th, carve(tw, th, layout), 7 * (size / 160));
