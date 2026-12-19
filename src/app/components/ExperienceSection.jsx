@@ -17,9 +17,8 @@ const ROLES = [
         body: "An agentic workflow for resume parsing and candidate scoring, built on LangChain, Django REST APIs, Celery and Redis.",
       },
       {
-        name: "ConsoliDocs",
-        url: "https://consolidocs.com",
-        body: "On the AI team: LLM evaluations and tracing with Opik, fine-tuning datasets, and background tasks on Celery, Redis and Amazon SQS.",
+        name: "Evals and fine-tuning",
+        body: "LLM evaluations and tracing with Opik, fine-tuning datasets, and background tasks on Celery, Redis and Amazon SQS.",
       },
       {
         name: "Amortec",

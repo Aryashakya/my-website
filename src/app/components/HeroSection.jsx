@@ -16,7 +16,7 @@ const COLUMNS = [
   },
   {
     head: "Built",
-    lines: ["AI Tutor, auto-grading", "Orchire, candidate scoring", "ConsoliDocs, LLM evals", "Amortec, data pipeline"],
+    lines: ["AI Tutor, auto-grading", "Orchire, candidate scoring", "LLM evals and tracing", "Amortec, data pipeline"],
   },
   {
     head: "Research",

@@ -3,6 +3,10 @@ import "./globals.css";
 const description =
   "Arya Shakya, software engineer at MLExperts.ai. AI systems with LLMs and agentic workflows, and research on reading Nepal Script from stone inscriptions.";
 
+export const viewport = {
+  themeColor: "#030e1a",
+};
+
 export const metadata = {
   title: "Arya Shakya",
   description,
